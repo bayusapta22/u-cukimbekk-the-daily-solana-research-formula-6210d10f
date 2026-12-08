@@ -3,10 +3,12 @@
 
 Writes the formula text (1-600 chars, UTF-8) to /output/entry.txt.
 Stdlib only, deterministic, no network, no clock, no randomness.
+Five ordered steps: 1) data pull, 2) screen, 3) score, 4) alert, 5) fail-safe.
 """
 
 import os
 
+# Entry cap is 1-600 chars UTF-8; keep this text byte-identical across runs.
 FORMULA = (
     "DAILY SOLANA RESEARCH FORMULA: "
     "1) 07:00 UTC pull Jupiter + Birdeye prices, Helius webhooks, "
@@ -25,7 +27,7 @@ FORMULA = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
+    os.makedirs("/output", exist_ok=True)  # ensure the entry output dir exists
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(FORMULA)
 
